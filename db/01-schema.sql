@@ -1,6 +1,6 @@
-CREATE DATABASE IF NOT EXISTS pedidos_app CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
+CREATE DATABASE IF NOT EXISTS pedidos_db CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
 
-USE pedidos_app;
+USE pedidos_db;
 
 CREATE TABLE usuarios (
     id INT AUTO_INCREMENT PRIMARY KEY,

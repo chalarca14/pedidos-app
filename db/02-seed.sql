@@ -1,5 +1,5 @@
 SET NAMES utf8mb4; -- para que las tildes se guarden bien
-USE pedidos_app;
+USE pedidos_db;
 
 INSERT INTO productos (nombre, precio_cop, stock) VALUES
     ('Arroz 1 kg', 4200, 100),
