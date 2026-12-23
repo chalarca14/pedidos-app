@@ -3,7 +3,7 @@ import { z } from "zod";
 export const pedidoSchema = z.object({
     items: z.array(
         z.object({
-        productoId: z.number().int().positive(),
+        producto_id: z.number().int().positive(),
         cantidad: z.number().int().positive().max(100),
     }))
     .min(1)
