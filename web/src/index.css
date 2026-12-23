@@ -1,0 +1,152 @@
+/* Colores y medidas reutilizables */
+:root {
+  --fondo: #f1f5f2;
+  --tarjeta: #ffffff;
+  --texto: #1c2321;
+  --suave: #6b7570;
+  --borde: #e2e8e4;
+  --primario: #15803d;
+  --primario-oscuro: #166534;
+  --primario-claro: #e8f3ec;
+  --peligro: #b91c1c;
+  --sombra: 0 1px 2px rgb(0 0 0 / 0.04), 0 4px 16px rgb(0 0 0 / 0.06);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--fondo);
+  color: var(--texto);
+}
+
+/* Columna centrada, pensada para celular */
+main {
+  max-width: 480px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: 20px 16px 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Si la pantalla es el login, centrarlo vertical */
+main:has(> form) { justify-content: center; padding-bottom: 20px; }
+
+h1 { margin: 0; font-size: 1.5rem; }
+h2 { margin: 0 0 8px; font-size: 1.1rem; }
+
+/* ---------- Login ---------- */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: var(--tarjeta);
+  padding: 32px 24px;
+  border-radius: 16px;
+  box-shadow: var(--sombra);
+}
+form h1 { text-align: center; margin-bottom: 8px; }
+
+input {
+  font-size: 16px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--borde);
+  background: #fafcfb;
+}
+input:focus { outline: 2px solid var(--primario); outline-offset: 1px; }
+
+/* ---------- Botones ---------- */
+button {
+  font-size: 16px;
+  font-weight: 600;
+  padding: 12px 16px;
+  min-width: 44px;              /* fácil de tocar */
+  border: 0;
+  border-radius: 10px;
+  background: var(--primario);
+  color: white;
+  cursor: pointer;
+}
+button:hover { background: var(--primario-oscuro); }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+/* ---------- Encabezado del catálogo ---------- */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+header button {
+  background: transparent;
+  color: var(--primario-oscuro);
+  border: 1px solid var(--borde);
+  padding: 8px 14px;
+}
+header button:hover { background: var(--primario-claro); }
+
+/* ---------- Tarjeta de producto ---------- */
+article {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  background: var(--tarjeta);
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  border-radius: 14px;
+  box-shadow: var(--sombra);
+}
+article div:first-child { display: flex; flex-direction: column; gap: 3px; }
+article strong { font-size: 1rem; }
+article span { color: var(--primario-oscuro); font-weight: 600; }
+article small { color: var(--suave); }
+
+/* Selector − 0 + */
+.cantidad {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--primario-claro);
+  padding: 4px;
+  border-radius: 999px;
+}
+.cantidad button { width: 40px; height: 40px; min-width: 40px; padding: 0; border-radius: 50%; font-size: 20px; }
+.cantidad span { min-width: 24px; text-align: center; color: var(--texto); }
+
+/* Atribución de la tasa */
+a {
+  display: block;
+  margin: 8px 0 16px;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--suave);
+}
+
+/* ---------- Carrito fijo abajo ---------- */
+footer {
+  position: sticky;
+  bottom: 0;
+  margin-top: auto;
+  background: var(--tarjeta);
+  padding: 16px;
+  border-radius: 16px 16px 0 0;
+  box-shadow: 0 -4px 16px rgb(0 0 0 / 0.08);
+  max-height: 45vh;
+  overflow: auto;
+}
+footer p { margin: 4px 0; color: var(--suave); }
+footer p strong { color: var(--texto); font-size: 1.1rem; }
+footer [role="status"] {
+  margin: 10px 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--primario-claro);
+  color: var(--texto);
+}
+footer button { width: 100%; margin-top: 8px; }
+
+.error { color: var(--peligro); text-align: center; margin: 0; }

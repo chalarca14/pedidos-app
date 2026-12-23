@@ -8,7 +8,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        carpeta: [api]
+        carpeta: [api, web]
     defaults:
       run:
         working-directory: ${{ matrix.carpeta }}
