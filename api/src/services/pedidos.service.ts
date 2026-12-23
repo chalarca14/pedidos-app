@@ -17,10 +17,10 @@ export async function crearPedido(usuarioId: number, items: Item[]) {
     const detalles: DetallePedido[] = [];      // renglones validados, listos para guardar
 
     for (const item of agruparItems(items)) {
-      const producto = await productos.buscarParaActualizarProducto(conexion, item.productoId);
+      const producto = await productos.buscarParaActualizarProducto(conexion, item.producto_id);
 
       if (!producto) {
-        throw new AppError(404, `El producto ${item.productoId} no existe`);
+        throw new AppError(404, `El producto ${item.producto_id} no existe`);
       }
       if (producto.stock < item.cantidad) {    // 409: choca con el estado actual
         throw new AppError(409, `Stock insuficiente de ${producto.nombre}. Disponible: ${producto.stock}`);
@@ -33,8 +33,8 @@ export async function crearPedido(usuarioId: number, items: Item[]) {
     const pedidoId = await pedidos.crearPedido(conexion, usuarioId, totalCop);
 
     for (const detalle of detalles) {
-      await pedidos.agregarDetallePedido(conexion, pedidoId, detalle.productoId, detalle.cantidad, detalle.precio);
-      await productos.descontarStockProducto(conexion, detalle.productoId, detalle.cantidad);
+      await pedidos.agregarDetallePedido(conexion, pedidoId, detalle.producto_id, detalle.cantidad, detalle.precio);
+      await productos.descontarStockProducto(conexion, detalle.producto_id, detalle.cantidad);
     }
 
     await conexion.commit();                   // guardar definitivamente

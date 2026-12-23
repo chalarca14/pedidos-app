@@ -15,13 +15,13 @@ export async function crearPedido(
 export async function agregarDetallePedido(
     conexion: PoolConnection,
     pedidoId: number,
-    productoId: number,
+    producto_id: number,
     cantidad: number,
     precio: number,
 ) {
     await conexion.execute(
         " INSERT INTO detalle_pedido (pedido_id, producto_id, cantidad, precio_unitario) VALUES (?, ?, ?, ?) ",
-        [pedidoId, productoId, cantidad, precio]
+        [pedidoId, producto_id, cantidad, precio]
     );
 }
 
